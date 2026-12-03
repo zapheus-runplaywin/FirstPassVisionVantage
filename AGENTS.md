@@ -4,6 +4,17 @@ The apps are Expo/React Native. Prioritize mobile-first patterns, performance, a
 
 Building a new FirstPass app, or changing how sign-in, club lookup or access works across products? Follow the conventions guideline in the FirstPassHQ repo: [`docs/new-app-conventions.md`](https://github.com/zapheus-runplaywin/FirstPassHQ/blob/main/docs/new-app-conventions.md).
 
+## Specifications: the source of truth
+
+RULE (Matt, 3 December 2026): the specifications in `docs/specs/` are the source of truth for what Vantage, Vision, the shared packages and the public site do and why. They record every rule Matt has decided, who decided it and when, the code that carries it out and the tests that hold it. Nothing a decision depends on lives only in a chat or a project note.
+
+- **Before changing a part, read its spec** (`docs/specs/README.md` lists them). Rules that cross products (who may record or see a game, sign-in, children's data) live once in FirstPassHQ's `docs/specs/`, and the database enforces them; read those first for anything about access.
+- **A change that keeps every rule** adds its new rule, code and tests to the spec in the same pull request.
+- **A change that would break or alter a rule is a decision, not a refactor.** Stop and get Matt's yes first. Then update the rule with the new `Decided` line, keep the old one as `Superseded`, and list it under a **Spec changes** heading in the pull request.
+- **When the code and a spec disagree, the spec wins:** the code is a bug or an undeclared change. Fix the code or ask Matt; never quietly edit the spec to match the code.
+- `scripts/check-specs.py` (run by CI) fails a branch when a spec points at a file or test that no longer exists, when a test file is cited by no spec, or when the count of known gaps changes.
+- Every pull request says how it reaches people: a new build, Deploy web, or Publish packages (`docs/specs/engineering-and-releases.md`, ENG-5).
+
 ## Expo has changed — do not trust your training data
 
 Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
