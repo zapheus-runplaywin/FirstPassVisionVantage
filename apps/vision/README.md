@@ -95,7 +95,7 @@ What the Live screen shows, from `src/stats/`:
 What the database lets Vision do is tested in FirstPassHQ,
 `supabase/tests/vision-coach-view.sql`.
 
-Clubs are listed in `app.json` under `expo.extra.clubs`, as in Vantage. Each
+Clubs are listed once, in `packages/clubs/clubs.json`, which Vantage reads too. Each
 club's Supabase project must allow the redirect URLs
 `firstpass-vision://auth-callback` (the phone app) and
 `https://firstpass-vision.expo.app/auth-callback` (the web version).
