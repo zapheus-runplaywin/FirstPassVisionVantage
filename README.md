@@ -12,6 +12,7 @@ Live netball stats. **FirstPass Vantage** is the statistician's tablet app for e
 | `plugins/vantage-deck` | Stream Deck plugin: a 32-key Stream Deck XL as Vantage's who, what and detail keys, from a Mac. See [its README](plugins/vantage-deck/README.md) |
 | `packages/engine` | Pure stats engine shared by both apps and published to npm: fold events into game state |
 | `packages/schema` | Event model shared by the apps and the database, published to npm |
+| `packages/clubs` | The one list of clubs Vantage and Vision can connect to (`clubs.json`), and the club code lookup |
 | `packages/ui` | Brand colours and shared UI |
 | `supabase` | Database migrations and Edge Functions (from Phase 3) |
 

@@ -16,8 +16,8 @@ What the apps call, in order:
 - `save_game_snapshot(p_game_id, p_through_seq, p_engine_version, p_state)` at each break.
 - Realtime topic `game:<id>` carries primary events to paired members.
 
-Clubs are listed in each app's `app.json` under `expo.extra.clubs` (`code`, `name`, `supabaseUrl`,
-`anonKey`), the same list as HQ's `src/constants/clubs.ts`.
+Clubs are listed once for Vantage and Vision, in `packages/clubs/clubs.json` (`code`, `name`, `supabaseUrl`,
+`anonKey`). HQ's own list is `src/constants/clubs.ts` in its repository, and Studio's is `hqclubs.json` in its.
 
 `migrations/` and `functions/` here stay empty: the schema belongs to HQ. If a migration is ever added here,
 it grants its own tables' access; see "Database migrations" in `AGENTS.md`. CI checks it with

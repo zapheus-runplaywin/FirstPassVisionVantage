@@ -1,44 +1,18 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
+import { clubs as shared } from '@firstpass/clubs';
+import app from '../../../app.json';
+import { clubs, findClub } from '../clubs';
 
-vi.mock('expo-constants', () => ({
-  default: { expoConfig: { extra: { clubs: [{ code: 'wct 1', name: 'West Coast Thunder', supabaseUrl: 'https://x.supabase.co', anonKey: 'k' }] } } },
-}));
-
-const { clubs, findClub, normaliseClubCode, parseClubs } = await import('../clubs');
-
+// The list and its checks are in packages/clubs. Here: this app uses that
+// list and keeps none of its own, so Vantage and Vision can't disagree about
+// which database a club code means.
 describe('clubs', () => {
-  it('reads the clubs listed in app.json', () => {
-    expect(clubs).toEqual([{ code: 'WCT1', name: 'West Coast Thunder', supabaseUrl: 'https://x.supabase.co', anonKey: 'k' }]);
+  it('are the one shared list', () => {
+    expect(clubs).toBe(shared);
+    expect(findClub(' thunder ')?.name).toBe('West Coast Thunder');
   });
 
-  it('finds a club whatever the case and spacing typed', () => {
-    expect(findClub(' w c t 1 ')?.name).toBe('West Coast Thunder');
-    expect(findClub('nope')).toBeNull();
-    expect(findClub(null)).toBeNull();
-    expect(findClub('')).toBeNull();
-  });
-
-  it('skips entries missing anything the app needs', () => {
-    expect(parseClubs([{ code: 'A', name: 'A', supabaseUrl: 'u' }, null, { code: 'b', name: 'B', supabaseUrl: 'u', anonKey: 'k' }])).toEqual([
-      { code: 'B', name: 'B', supabaseUrl: 'u', anonKey: 'k' },
-    ]);
-    expect(parseClubs(undefined)).toEqual([]);
-    expect(parseClubs({})).toEqual([]);
-  });
-
-  it('normalises codes', () => {
-    expect(normaliseClubCode(' ab c\t1 ')).toBe('ABC1');
-  });
-});
-
-describe('the clubs in app.json', () => {
-  it('are all complete, so none is silently dropped, and include West Coast Thunder', async () => {
-    const raw = (await import('../../../app.json')).default.expo.extra.clubs as unknown[];
-    const parsed = parseClubs(raw);
-    expect(parsed).toHaveLength(raw.length);
-    expect(findClub('thunder', parsed)?.supabaseUrl).toMatch(/^https:\/\/[a-z0-9]+\.supabase\.co$/);
-    // Only the public anon key belongs here, never a service key.
-    const { atob } = globalThis as unknown as { atob: (s: string) => string };
-    for (const c of parsed) expect(JSON.parse(atob(c.anonKey.split('.')[1]!.replace(/-/g, '+').replace(/_/g, '/'))).role).toBe('anon');
+  it('are not listed in app.json any more', () => {
+    expect((app.expo as { extra?: { clubs?: unknown } }).extra?.clubs).toBeUndefined();
   });
 });
