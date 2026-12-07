@@ -28,10 +28,10 @@ Code that touches Expo, EAS or React Native follows the documentation for the SD
 - Tests: none: nothing checks the Dependabot settings (HQ has a test for its own)
 
 ### ENG-4 No secrets or real club data, and all rights reserved
-No key, token, password, `.env` file, signing file or real member's data is committed. The club lists hold only public anon keys (AUTH-1). Screenshots and test games use made-up people only, such as the Hawks v Kestrels sample game. The code belongs to PIVT Media Pty Ltd, all rights reserved: the source may be read for reference only, and the packages are `UNLICENSED`.
+No key, token, password, `.env` file, signing file or real member's data is committed. The shared club list holds only each club's own public anon key (AUTH-1). Screenshots and test games use made-up people only, such as the Hawks v Kestrels sample game. The code belongs to PIVT Media Pty Ltd, all rights reserved: the source may be read for reference only, and the packages are `UNLICENSED`.
 - Decided: Matt, 22 November 2026 (#52, after a full secrets scan of every branch)
 - Code: `LICENSE`, `package.json::UNLICENSED`
-- Tests: `apps/vantage/src/lib/clubs.test.ts::hold only public anon keys, never a service key`
+- Tests: `packages/clubs/src/clubs.test.ts::hold only public anon keys, never a service key`
 
 ### ENG-5 Every pull request says how it reaches people
 Neither app has over-the-air updates, so a change to Vantage or Vision reaches a device only in a new build, started by hand from the EAS build workflow: Android production builds go to Google Play internal testing as a draft, iOS builds to TestFlight once `eas.json` holds the App Store Connect number. Vision on the web and the public site change only when Deploy web is pressed (SITE-3). The shared packages publish themselves after a merge (PKG-2). A pull request says which of these it needs, and which HQ pull request must merge and deploy first when it calls something new in HQ; when Matt merges, he is told straight away.
