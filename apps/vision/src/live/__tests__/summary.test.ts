@@ -56,6 +56,22 @@ describe('scoreSummary', () => {
     expect(sum.centrePass).toBe('them');
   });
 
+  it('names the team whose turn the centre pass is, whoever conceded', () => {
+    const s = stream();
+    const log = [
+      s.start(1),
+      s.clockStart(1, Q, 0),
+      s.act(1, Q - 20_000, { team: 'us', action: 'Receive' }, 20_000),
+      s.act(1, Q - 30_000, { team: 'us', action: 'Goal', player: 'GS' }, 30_000),
+      s.act(1, Q - 40_000, { team: 'them', action: 'Receive' }, 40_000),
+    ];
+    // While the ball is in play no centre pass is waiting.
+    expect(scoreSummary(config, log, T0 + 45_000).centrePass).toBeNull();
+    log.push(s.act(1, Q - 50_000, { team: 'us', action: 'Won it', player: 'GD' }, 50_000), s.act(1, Q - 60_000, { team: 'us', action: 'Goal', player: 'GA' }, 60_000));
+    // They conceded again, but they took the last centre pass: this one is ours.
+    expect(scoreSummary(config, log, T0 + 65_000)).toMatchObject({ score: { us: 2, them: 0 }, centrePass: 'us' });
+  });
+
   it('holds the clock when it is stopped', () => {
     const s = stream();
     const log = [s.start(1), s.clockStart(1, Q, 0), s.clockStop(1, Q - 45_000, 45_000)];

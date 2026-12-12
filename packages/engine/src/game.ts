@@ -25,9 +25,12 @@ export interface GameState {
   attackEnd: CourtEnd;
   mode: EntryMode;
   score: Record<Team, number>;
-  /** Who takes the next centre pass. */
+  /**
+   * Who takes the next centre pass: the one waiting to be taken while `centrePassPending`, otherwise the
+   * one after the next goal. Centre passes alternate between the teams whoever scores (EVT-14).
+   */
   nextCentrePass: Team;
-  /** True after a goal or at a quarter start, until the centre pass is received. */
+  /** True after a goal or at a quarter start, until the centre pass is received, won or lost. */
   centrePassPending: boolean;
   /** Who has the ball, if known. */
   possession: Team | null;
@@ -75,6 +78,16 @@ export function initialState(config: GameConfig): GameState {
 }
 
 const other = (team: Team): Team => (team === 'us' ? 'them' : 'us');
+
+/**
+ * The centre pass that was waiting has been taken, so the next one is the other team's. Netball
+ * alternates centre passes throughout the game, whoever scores; only Fast5 gives the next one to the
+ * team that conceded (EVT-14). With no team named, the team whose turn it was is taken to have had it.
+ */
+function centrePassTaken(state: GameState, by: Team = state.nextCentrePass): void {
+  state.nextCentrePass = other(by);
+  state.centrePassPending = false;
+}
 
 function quarter(state: GameState): QuarterStats {
   return (state.quarters[state.period] ??= {
@@ -125,8 +138,9 @@ function applyAction(state: GameState, a: ActionPayload): void {
 
   switch (a.action) {
     case 'Receive':
+      // The team that received it took it, even when it was not the team expected: the order follows the game.
+      centrePassTaken(state, team);
       state.possession = team;
-      state.centrePassPending = false;
       state.chain = { team, from: 'centre pass' };
       state.centrePass[team].received++;
       if (team === 'us') q.centrePasses++;
@@ -165,7 +179,8 @@ function applyAction(state: GameState, a: ActionPayload): void {
           state.centrePass[team].goals++;
           if (team === 'us') q.centrePassGoals++;
         }
-        state.nextCentrePass = opponent;
+        // A goal with the last centre pass still waiting means its receive was not recorded: it was taken all the same.
+        if (state.centrePassPending) centrePassTaken(state);
         state.centrePassPending = true;
         state.possession = null;
         state.chain = null;
@@ -184,8 +199,9 @@ function applyAction(state: GameState, a: ActionPayload): void {
     }
 
     case 'Won it':
+      // A centre pass that was won or lost before anyone received it was still taken.
+      if (state.centrePassPending) centrePassTaken(state);
       state.possession = team;
-      state.centrePassPending = false;
       state.chain = { team, from: 'gain' };
       if (team === 'us') {
         state.gains++;
@@ -194,8 +210,8 @@ function applyAction(state: GameState, a: ActionPayload): void {
       return;
 
     case 'Lost it':
+      if (state.centrePassPending) centrePassTaken(state);
       state.possession = opponent;
-      state.centrePassPending = false;
       state.chain = { team: opponent, from: 'turnover' };
       if (team === 'us') {
         state.unforced++;
@@ -225,7 +241,9 @@ export function deriveGame(config: GameConfig, events: readonly GameEvent[]): Ga
  * What the break review offers for the next quarter before the statistician
  * confirms or flips it. Teams change ends every quarter, so the next end is the
  * opposite of the one actually played (including any flip made at the last
- * break). Centre passes keep alternating across the break.
+ * break). Centre passes keep alternating across the break: the team whose turn
+ * is next starts the quarter, which is the same team when the quarter ended
+ * with its centre pass still waiting to be taken (EVT-14).
  */
 export function nextPeriodDefaults(state: GameState): { period: number; attackEnd: CourtEnd; centrePass: Team } {
   return {
