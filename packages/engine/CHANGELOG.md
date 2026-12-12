@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Centre passes alternate between the teams whoever scores, as netball's rules say. Until now `nextCentrePass` named the team that conceded the last goal, which is the Fast5 rule. It now names the team whose turn is next at any moment: the centre pass waiting to be taken while `centrePassPending`, otherwise the one after the next goal. A receive by either team sets the order from the team that took it, and `nextPeriodDefaults` offers the next quarter to the team whose turn it is. A game's state changes only in `nextCentrePass`; the score, the centre pass counts and every other figure of a recorded game are unchanged, and no stored event changes meaning.
+
 ## 0.2.1
 
 - Video markers: `videoMarkers(config, events)` gives the game's standing events as named, coloured markers at the moment each was recorded; `placeMarkers(markers, sync)` turns those moments into frames of a video from when the video started; `markersEdl`, `markersXml` and `markersList` write the file DaVinci Resolve, Adobe Premiere Pro or a person reads. `firstClockStart`, `videoStartFrom`, `parseVideoTime` and `parseTimecode` find the video's start from what a person types. A game's state is unchanged, so break snapshots made by 0.2.0 still read.

@@ -84,6 +84,18 @@ describe('deckKeys', () => {
     expect(keys.find((k) => k.title === 'Goal')?.look).toBe('dim');
   });
 
+  it('lights the centre pass for the team whose turn it is, not the team that conceded', () => {
+    // We take the first centre pass and score, they take theirs, we win the ball and score again: our turn.
+    const act = (seq: number, team: 'us' | 'them', action: string, player: Position | null = null) =>
+      ev(seq, 'action', { period: 1, clockMs: Q - seq * 5000, team, player, action });
+    const state = stateOf('full', [act(4, 'us', 'Receive', 'C'), act(5, 'us', 'Goal', 'GS'), act(6, 'them', 'Receive'), act(7, 'us', 'Won it', 'GD'), act(8, 'us', 'Goal', 'GS')]);
+    const receive = (team: 'us' | 'them') =>
+      row(deckKeys(input({ state, pending: pend({ team, player: team === 'us' ? 'C' : null, stage: 'what' }) })), 2).find((k) => k.title === 'Receive')?.look;
+    expect(receive('us')).toBe('lit');
+    expect(receive('them')).toBe('dim');
+    expect(row(deckKeys(input({ state })), 4)[5]?.title).toBe('Ball\nCP Thund…');
+  });
+
   it('marks the chosen player, and dims positions that cannot be where the court was tapped', () => {
     const point = toAttackPoint({ x: 0.95, y: 0.5 }, 'right');
     const keys = row(deckKeys(input({ pending: pend({ at: point, zone: zoneOf(point), screen: { x: 0.95, y: 0.5 }, team: 'us', player: 'GS', stage: 'what' }) })), 1);

@@ -148,7 +148,8 @@ function fromPrototype(st: any): Partial<GameState> {
   for (const [k, s] of Object.entries<any>(st.stats.shots)) shotsByPosition[k] = { attempts: s.att, goals: s.g };
   return {
     score: { us: st.us, them: st.them },
-    nextCentrePass: st.nextCP,
+    // Not compared: who takes the next centre pass. The prototype gave it to the team that conceded (the
+    // Fast5 rule); the engine alternates, as netball does (EVT-14, centrePass.test.ts).
     centrePassPending: st.cpPending,
     possession: st.poss,
     chain: st.chain ? { team: st.chain.team, from: CHAIN_NAMES[st.chain.from] as any } : null,
