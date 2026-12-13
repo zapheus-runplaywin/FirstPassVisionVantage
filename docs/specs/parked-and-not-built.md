@@ -10,10 +10,11 @@ Some ideas for Vantage and Vision were decided and not built yet, some wait for 
 
 ### PARK-1 Decided, not built yet
 - From issue #12 (the Pathway Passport idea), after the season view (VIS-7): selectors across clubs, an export for selectors, training load, and a season view for the athlete themselves.
-- One shared copy of the club list and sign-in code for both apps: Vision copied Vantage's, and the two merge after the pilot (#30).
+- One shared copy of the sign-in code for both apps: Vision copied Vantage's, and the two merge after the pilot (#30). The club list is already shared (`packages/clubs`, AUTH-1).
 - An admin app (`apps/hq`) and shared settings such as Net Points values and thresholds (`packages/config`), later phases of the build plan.
 - The Net Points actions Vantage doesn't record yet (EVT-8).
 - Decided: the build plan; Matt, 22 November 2026 (#49, issue #12); #30 (13 November 2026)
+- Superseded: until 7 December 2026 the club list was also waiting to be shared; it was built as `packages/clubs` (#60, AUTH-1)
 - Tests: not testable: not built
 - Not built: everything in this rule.
 

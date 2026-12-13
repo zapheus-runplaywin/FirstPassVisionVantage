@@ -14,9 +14,11 @@ Live netball stats. **FirstPass Vantage** is the statistician's tablet app for e
 | `packages/schema` | Event model shared by the apps and the database, published to npm |
 | `packages/clubs` | The one list of clubs Vantage and Vision can connect to (`clubs.json`), and the club code lookup |
 | `packages/ui` | Brand colours and shared UI |
-| `supabase` | Database migrations and Edge Functions (from Phase 3) |
+| `supabase` | Kept empty on purpose: the database, its migrations and its edge functions belong to the FirstPassHQ repository ([ENG-2](docs/specs/engineering-and-releases.md)) |
 
-`apps/hq` (admin web app) and `packages/config` (Net Points values, thresholds) arrive in later phases.
+The specifications in [`docs/specs/`](docs/specs/README.md) are the source of truth for what Vantage and Vision do and why: read an area's spec before changing it. Rules that cross products (sign-in, club lookup, who may see a game) live in the FirstPassHQ repository's specs.
+
+An admin web app (`apps/hq`, not the FirstPass HQ club app, which has its own repository) and `packages/config` (Net Points values, thresholds) are later phases of the build plan and aren't built ([PARK-1](docs/specs/parked-and-not-built.md)).
 
 ## Getting started
 
@@ -51,7 +53,7 @@ Add an Expo package to an app with `pnpm --filter @firstpass/vantage exec expo i
 
 ## PlayHQ client
 
-The shared PlayHQ client, `@firstpass/playhq`, lives in the FirstPass Studio repository (`packages/playhq`) and is published to the public npm registry. Add it to an app with `pnpm --filter @firstpass/vantage add @firstpass/playhq@^0.2.0`. To change it, open a Studio pull request that bumps its version; once it is published, raise the version range here.
+The shared PlayHQ client, `@firstpass/playhq`, lives in the FirstPass Studio repository (`packages/playhq`) and is published to the public npm registry. Add it to an app with `pnpm --filter @firstpass/vantage add @firstpass/playhq@^0.2.1`. To change it, open a Studio pull request that bumps its version; once it is published, raise the version range here.
 
 ## Vision on the web
 
