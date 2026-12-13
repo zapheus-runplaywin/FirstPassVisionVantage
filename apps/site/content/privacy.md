@@ -1,6 +1,6 @@
 # FirstPass HQ privacy policy
 
-Last updated: 28 November 2026
+Last updated: 13 December 2026
 
 FirstPass HQ is an app that netball clubs use to run the club: messages, attendance, injuries, Working With Children Checks and child safety. This policy explains what the app keeps about you, why, who can see it, how long it is kept, and how to have it deleted.
 
@@ -20,12 +20,19 @@ Only what the club needs to run. Depending on your role, that is:
 - **Working With Children Check details** for adults who work with children: card number, name on the card, expiry, application receipts and exemptions.
 - **Health information:** injuries, physio updates, clearance letters and reports; medical and emergency details (emergency contacts and their phone numbers, conditions, allergies, medications, action plans); and daily wellbeing check-ins (sleep, soreness, stress, mood and a note).
 - **Training and attendance:** training sessions athletes log (minutes and effort), attendance at sessions and games, and absences with their reasons.
-- **What members write in the app:** group messages, the answers members pick to a message's question, and who read them; posts in chat groups, if your club uses them; survey answers, game goals and reflections, session plans and their photos, award votes, integrity training certificates, and concerns raised with the club.
+- **What members write in the app:** group messages, the answers members pick to a message's question, and who read them; posts in chat groups, if your club uses them, with the reaction a member picks from a set list and, where the club allows them, the photos and files members send (a photo's location is removed on your phone before it is sent); survey answers, game goals and reflections, session plans and their photos, award votes, integrity training certificates, and concerns raised with the club.
 - **Safeguarding records:** concerns, stand-downs, Screening Unit notices, parents' consents, code of conduct acceptances and policy acknowledgements.
 - **A record of who opened a child's records,** and when, so parents can see it.
 - **Blocks in chat groups:** who blocked whom, when, in which group, and how the club followed it up.
 - **Selection assessments,** if your club uses them: what a selection round's selectors write about each athlete (what they saw, and where the athlete stands against the club's criteria), each selector's signed summary, and any feedback or assessment the head coach shares with the athlete.
 - **Events on the club's calendar** that coaches, managers and admins add in the app, with the name of whoever added, changed or cancelled each one.
+- **Community hours,** if your club uses them: the hours an athlete logs, what they did and where, who approved them, and sign-ups to the community opportunities the club posts.
+- **Fitness and strength tests,** if your club uses them: an athlete's results, personal bests and the goals a coach set. For adults only, a body weight recorded with a lift. Members under 18 have no body weight and no lifts recorded.
+- **Club records,** if your club uses them: the best result in each test, set by adults only, shown with the holder's initial and surname.
+- **Milestones,** if your club uses them: a member's milestones, such as 50 games or 5 years with the club, once an admin approves each one, and a parent's yes or no to their child's milestones being shown.
+- **Tours,** if your club uses them: a touring team's jobs, such as meals, who has each one each day and whether it was done.
+- **Playing up,** if your club uses it: which athletes were brought into a higher team for a game, and whether they played.
+- **The game day card,** if your club uses it: a line from the team's coaches, what to wear and the final score.
 - **A notification token** for your phone, if you allow notifications.
 
 The app does not use your location, your contacts or your phone's calendar. It has no advertising, no analytics and no tracking, and we never sell or rent your information. The app keeps a short technical log on your phone to help find faults; it never leaves the phone and has names, emails and health details removed.
@@ -42,6 +49,10 @@ To run the club: to sign you in, put you in the right squads and teams, send clu
 - **Selection assessments** are read only by the selectors on that selection round's panel and by the round's auditors, who are committee members the club's admins choose and who can't change anything. Each holds a current Working With Children Check, and none can read their own child's. The athlete, and the verified parents of an athlete under 18, see what the head coach chooses to share. The club's admins see how much was written and when, not what it says.
 - **A calendar's phone link:** a club can turn on a link for a calendar it shows to every member, so members can see it in their phone's own calendar. Anyone who has the link can read that calendar's event names, times and places without signing in. It never includes a person's name or an event's notes, and the club can reset it or turn it off.
 - **FirstPass** can technically read a club's data. We open it only to fix a fault, to make a copy the club asked for, or when the law requires it, and we tell the club's admins when we have.
+- **Tests and personal bests** are seen by the athlete, their coaches and the club's admins, and by the verified parents of an athlete under 18. Never by teammates, and nothing is ranked. A body weight is seen only by the athlete and their coaches. Club records are seen only by adult members, and nobody under 18 is on them or sees them.
+- **Milestones** are seen by the club's members, never outside the club. A child's milestone is shown only while a verified parent has said yes, and then by first name and last initial only. An adult can take themselves off the milestones wall.
+- **Community hours** are seen by the athlete, their verified parents, the committee and admins; coaches and managers see totals only.
+- **An AI assistant, if your club turns the connector on.** A club's admins, and committee members who read the club's reports, can connect their own AI assistant, such as Claude, to help run the club. It can be given adult members' names, roles, squads and teams, adults' requests to join (with the email and date of birth given), Working With Children Check status and the club's reports. That information goes to the company that runs the assistant, as part of that person's conversation. It is never given anything that names a member under 18, and never messages, chat posts, concerns, injuries, medical details or check-ins. Every use is recorded for all of the club's admins to see, and the connector is off unless a club's admin turns it on.
 - **Live streams:** if your club streams games with FirstPass Studio, an athlete's name and game stats are shown only with consent, given by a verified parent for an athlete under 18.
 - Information isn't shared outside the club except with the Police or the sport's governing body when a child's safety requires it, with the Working with Children Screening Unit to check a card, or where the law requires.
 
@@ -50,6 +61,10 @@ To run the club: to sign you in, put you in the right squads and teams, send clu
 Members can't message each other privately. There are no feeds, profile pictures, likes or following, and no way to find or contact a member outside your club's own squads, teams and roles. Messages go from coaches, managers, the committee and admins to whole squads, teams or roles, and members can't reply to them in writing.
 
 A club can also turn on chat groups. Each group is a set of people the club puts together by squad, team or role; members can't make or join groups themselves. Members under 18 post only in their own squad's or team's group while one of its coaches is in it, and read only in other groups. A group's coaches can hide any post from the group, and any member can report a post to the club's Child Safety Officer. Any member can block someone in their groups so their posts no longer show; the person blocked isn't told, and the club's admins, Child Safety Officer and Complaints Manager are, so they can check in. An adult can't block a member under 18. A parent gets a copy of every message and group post to or from their child.
+
+A club can also turn on reactions and, separately, photos and files in chat groups. Both are left out of every group with a member under 18 in it unless the club's admin chooses otherwise. A reaction is one of a set list of emoji, with no words; members under 18 see counts, never who reacted. Photos and files reach only the people the post reaches, parents' copies included; video and sound files can't be sent.
+
+A club can turn on a milestones wall, which shows members' milestones to the club's own members. It has nothing to like, share or reply to, no photos and no notifications, and a child's milestone shows only with a parent's yes.
 
 ## Where it is kept
 
@@ -73,6 +88,8 @@ Each club chooses how long it keeps each kind of record, and nothing is removed 
 - game goals and reflections: 1 year;
 - selection assessments: 1 year after the selection round ends;
 - message and chat group post text: 3 years, or 7 years when a child sent or received it;
+- photos and files in chat groups: with the post they were sent on;
+- test results and goals: 1 year;
 - blocks in chat groups: until either member's account is deleted;
 - injury letters and reports: 1 year after the injury is cleared;
 - injuries: 7 years after they are cleared, or after the athlete leaves the club;
@@ -83,6 +100,8 @@ Each club chooses how long it keeps each kind of record, and nothing is removed 
 - integrity training certificates: 1 year;
 - safeguarding records: 30 years after each one ended;
 - concerns: never removed.
+
+Community hours, milestones, tour jobs and playing up records have no set period yet: they are kept until your account is deleted. A club record keeps its holder's name until it is beaten.
 
 Your account and profile are kept until you delete your account or the club removes you.
 
