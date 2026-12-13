@@ -11,7 +11,7 @@ These are the standing rules for every change to this repository. Vantage and Vi
 ### ENG-1 CI checks every pull request, and main after each merge
 CI runs on every pull request, again on main after each merge, and by hand: the migration security check, `pnpm check` (typecheck and every package's tests), the npm packages tested as they would be published, the Stream Deck plugin validated and packed, Vantage bundled for Android, Vision bundled for the web, and the spec check (ENG-6). Every change includes tests that cover it, and a test is never skipped, deleted or weakened to get green; when a change alters a rule a test checks, the pull request updates that test and says which expectations changed and why. Run `pnpm check` before calling a change done.
 - Decided: CI on every pull request, 12 October 2026 (#1); on main again, Matt, 22 November 2026 (#51); every change ships tests, Matt, 18 October 2026 (HQ's ENG-6)
-- Superseded: from 20 to 22 November 2026 CI ran on pull requests only, to save Actions minutes (#48). The repository is private again since 2 December 2026, so its minutes count; changing when CI runs is Matt's choice (HQ's REL-7).
+- Superseded: from 20 to 22 November 2026 CI ran on pull requests only, to save Actions minutes (#48). The repository was private again from 2 December 2026 and is public for now since the account's private Actions minutes ran out (Matt, 14 December 2026); the minute-saving rules stay, and changing when CI runs is Matt's choice (HQ's REL-7).
 - Code: `.github/workflows/ci.yml`, `package.json::"check"`
 - Tests: none: nothing checks the CI workflow's triggers and steps (HQ has a test for its own workflow's triggers)
 
