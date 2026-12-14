@@ -1,6 +1,6 @@
 # FirstPass HQ privacy policy
 
-Last updated: 13 December 2026
+Last updated: 14 December 2026
 
 FirstPass HQ is an app that netball clubs use to run the club: messages, attendance, injuries, Working With Children Checks and child safety. This policy explains what the app keeps about you, why, who can see it, how long it is kept, and how to have it deleted.
 
@@ -99,9 +99,11 @@ Each club chooses how long it keeps each kind of record, and nothing is removed 
 - who voted for whom in awards: 1 year after the award closes;
 - integrity training certificates: 1 year;
 - safeguarding records: 30 years after each one ended;
+- tours, with their jobs: 1 year after the tour ends;
+- playing up records: 7 years after the game;
 - concerns: never removed.
 
-Community hours, milestones, tour jobs and playing up records have no set period yet: they are kept until your account is deleted. A club record keeps its holder's name until it is beaten.
+Milestones are kept as part of the club's history unless the club chooses a period. Community hours have no set period yet: they are kept until your account is deleted. A club record keeps its holder's name until it is beaten.
 
 Your account and profile are kept until you delete your account or the club removes you.
 
