@@ -10,7 +10,7 @@ export const FACES: Record<Look, { body: string; text: string; border?: string }
 	lit: { body: "#ffffff", text: "#0f172a" },
 	plain: { body: "#1e293b", text: "#ffffff" },
 	dim: { body: "#0b1220", text: "#64748b" },
-	selected: { body: "#f1c40f", text: "#0f172a" },
+	selected: { body: "#E09F00", text: "#0f172a" },
 	alert: { body: "#fa5c00", text: "#ffffff" },
 	info: { body: "#0f172a", text: "#e2e8f0", border: "#334155" },
 	off: { body: "#000000", text: "#334155" },

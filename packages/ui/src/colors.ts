@@ -2,7 +2,7 @@
 export const brand = {
   pacificBlue: '#2274A5',
   blazeOrange: '#F75C03',
-  electricGold: '#F1C40F',
+  electricGold: '#E09F00',
   deepNavy: '#0F172A',
   lightGray: '#F8FAFC',
 } as const;

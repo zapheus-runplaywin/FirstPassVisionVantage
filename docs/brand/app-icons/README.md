@@ -2,7 +2,7 @@
 
 Reference sheet for the FirstPass Vision and FirstPass Vantage app icons. `index.html` is the same page as the review artifact; the images below show it on GitHub.
 
-The icons are rendered from the vector logos in `img/`, which were traced from Matt's artwork with the colours set to the brand palette (blue `#2274A5`, orange `#F75C03`, gold `#F1C40F`, navy `#0F172A`).
+The icons are rendered from the vector logos in `img/`, which were traced from Matt's artwork with the colours set to the brand palette (blue `#2274A5`, orange `#F75C03`, gold `#E09F00`, navy `#0F172A`).
 
 ## FirstPass Vision
 

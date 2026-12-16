@@ -9,7 +9,7 @@ a = cv2.resize(a, None, fx=S, fy=S, interpolation=cv2.INTER_CUBIC)
 pal = {'bg': (18, 24, 43), 'blue': (38, 103, 142), 'orange': (237, 82, 0), 'gold': (238, 185, 11)}
 keys = list(pal); P = np.array([pal[k] for k in keys], np.float32)
 lab = np.argmin(((a[:, :, None, :] - P[None, None]) ** 2).sum(-1), -1)
-FILL = {'blue': '#2274A5', 'orange': '#F75C03', 'gold': '#F1C40F'}
+FILL = {'blue': '#2274A5', 'orange': '#F75C03', 'gold': '#E09F00'}
 fg = lab != 0
 ys, xs = np.where(fg); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
 def trace(mask):
