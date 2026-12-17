@@ -14,7 +14,7 @@
     "restart": "streamdeck restart com.runplaywin.firstpass-vantage"
   },
   "dependencies": {
-    "@elgato/streamdeck": "3.0.6",
+    "@elgato/streamdeck": "3.0.8",
     "ws": "^8.23.1"
   },
   "devDependencies": {

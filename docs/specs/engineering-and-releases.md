@@ -44,3 +44,9 @@ The specifications in `docs/specs/` record what these apps do and why; a change 
 - Decided: Matt, 3 December 2026: "These specs will become the source of truth"
 - Code: `scripts/check-specs.py`, `AGENTS.md::docs/specs/`
 - Tests: `scripts/test-check-specs.py`
+
+### ENG-7 Packages with known advisories are held at fixed versions
+The Stream Deck plugin ships `@elgato/streamdeck` 3.0.8 or later, so no zod 3 goes out with it, and `pnpm-workspace.yaml` overrides cross-spawn (Expo CLI, Windows command injection) and vite (vitest's dev server) to fixed releases. Drop an override once the package that brings it moves on.
+- Decided: Dependabot triage asked by Matt, 17 December 2026
+- Code: `pnpm-workspace.yaml`, `plugins/vantage-deck/package.json`
+- Tests: `plugins/vantage-deck/test/advisories.test.ts`
