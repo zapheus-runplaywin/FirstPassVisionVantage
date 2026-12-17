@@ -6,5 +6,10 @@ packages:
 # Security fixes for packages that come in through other packages.
 # uuid: xcode (used by Expo's config plugins) still asks for uuid 7, which has
 # GHSA-w5hq-g745-h8pq; 11.1.1 keeps the same v4() call.
+# cross-spawn: Expo CLI's spawn-async locks 7.1.0, which can run an injected command on
+# Windows (GHSA-w3gc-668g-rf8f); 7.1.2 is the same API.
+# vite: only vitest uses it; 8.3.4 has the dev server advisory GHSA-p4f5-76q4-ffq7, fixed in 8.3.7.
 overrides:
   uuid: ^11.1.1
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.2
+  vite: ^8.3.7
