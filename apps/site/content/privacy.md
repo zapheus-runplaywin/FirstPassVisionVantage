@@ -1,6 +1,6 @@
 # FirstPass HQ privacy policy
 
-Last updated: 14 December 2026
+Last updated: 18 December 2026
 
 FirstPass HQ is an app that netball clubs use to run the club: messages, attendance, injuries, Working With Children Checks and child safety. This policy explains what the app keeps about you, why, who can see it, how long it is kept, and how to have it deleted.
 
@@ -58,11 +58,13 @@ To run the club: to sign you in, put you in the right squads and teams, send clu
 
 ## The app is not social media
 
-Members can't message each other privately. There are no feeds, profile pictures, likes or following, and no way to find or contact a member outside your club's own squads, teams and roles. Messages go from coaches, managers, the committee and admins to whole squads, teams or roles, and members can't reply to them in writing.
+Members can't message each other privately. There are no feeds, photo profile pictures, likes or following, and no way to find or contact a member outside your club's own squads, teams and roles. Messages go from coaches, managers, the committee and admins to whole squads, teams or roles, and members can't reply to them in writing.
 
 A club can also turn on chat groups. Each group is a set of people the club puts together by squad, team or role; members can't make or join groups themselves. Members under 18 post only in their own squad's or team's group while one of its coaches is in it, and read only in other groups. A group's coaches can hide any post from the group, and any member can report a post to the club's Child Safety Officer. Any member can block someone in their groups so their posts no longer show; the person blocked isn't told, and the club's admins, Child Safety Officer and Complaints Manager are, so they can check in. An adult can't block a member under 18. A parent gets a copy of every message and group post to or from their child.
 
 A club can also turn on reactions and, separately, photos and files in chat groups. Both are left out of every group with a member under 18 in it unless the club's admin chooses otherwise. A reaction is one of a set list of emoji, with no words; members under 18 see counts, never who reacted. Photos and files reach only the people the post reaches, parents' copies included; video and sound files can't be sent.
+
+Instead of a photo, a member can pick one emoji from a set list (animals, sport, nature and a few things, never a face or a person) to show in place of their initials, only where their name already shows. Members under 18 can only while the club's admin allows it. There are no photo uploads for this and tapping a picture opens nothing.
 
 A club can turn on a milestones wall, which shows members' milestones to the club's own members. It has nothing to like, share or reply to, no photos and no notifications, and a child's milestone shows only with a parent's yes.
 
