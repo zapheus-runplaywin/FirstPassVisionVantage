@@ -1,0 +1,28 @@
+name: Security audit
+
+# Checks every package in pnpm-lock.yaml for known vulnerabilities (CVEs) after
+# every merge to main, every week (new advisories appear without any change
+# here), and on pull requests that change packages, so a vulnerable package is
+# caught on its branch. Fails on any high or critical advisory (Matt's rule: a
+# CVE check on merge to main; ENG-8). pnpm audit reads the lockfile, so nothing
+# is installed: well under a minute.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ['package.json', '**/package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.github/workflows/security-audit.yml']
+  schedule:
+    - cron: '41 22 * * 0' # 6:41 am Monday in Perth
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - name: Known vulnerabilities
+        run: pnpm audit --audit-level high

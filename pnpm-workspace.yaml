@@ -8,8 +8,11 @@ packages:
 # GHSA-w5hq-g745-h8pq; 11.1.1 keeps the same v4() call.
 # cross-spawn: Expo CLI's spawn-async locks 7.1.0, which can run an injected command on
 # Windows (GHSA-w3gc-668g-rf8f); 7.1.2 is the same API.
+# plist: xcode's simple-plist (Expo's iOS config plugins, build time only) still asks for plist 3,
+# which has GHSA-rwwr-mcmf-whxp; 5.2.2 keeps the same parse() and build(), and Node 22 require()s it.
 # vite: only vitest uses it; 8.3.4 has the dev server advisory GHSA-p4f5-76q4-ffq7, fixed in 8.3.7.
 overrides:
   uuid: ^11.1.1
   cross-spawn@>=7.0.0 <7.1.1: ^7.1.2
+  plist@<5.0.1: ^5.2.2
   vite: ^8.3.7
