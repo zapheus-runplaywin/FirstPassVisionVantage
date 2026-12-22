@@ -46,7 +46,13 @@ The specifications in `docs/specs/` record what these apps do and why; a change 
 - Tests: `scripts/test-check-specs.py`
 
 ### ENG-7 Packages with known advisories are held at fixed versions
-The Stream Deck plugin ships `@elgato/streamdeck` 3.0.8 or later, so no zod 3 goes out with it, and `pnpm-workspace.yaml` overrides cross-spawn (Expo CLI, Windows command injection) and vite (vitest's dev server) to fixed releases. Drop an override once the package that brings it moves on.
-- Decided: Dependabot triage asked by Matt, 17 December 2026
+The Stream Deck plugin ships `@elgato/streamdeck` 3.0.8 or later, so no zod 3 goes out with it, and `pnpm-workspace.yaml` overrides cross-spawn (Expo CLI, Windows command injection), plist (Expo's iOS build tools, through xcode's simple-plist) and vite (vitest's dev server) to fixed releases. Drop an override once the package that brings it moves on.
+- Decided: Dependabot triage asked by Matt, 17 December 2026; plist, Matt, 22 December 2026 ("Force fixed versions, HQ + Vantage")
 - Code: `pnpm-workspace.yaml`, `plugins/vantage-deck/package.json`
 - Tests: `plugins/vantage-deck/test/advisories.test.ts`
+
+### ENG-8 A CVE check runs on main after each merge
+The Security audit workflow runs `pnpm audit --audit-level high` over the whole of `pnpm-lock.yaml` after every merge to main, every Monday morning and on pull requests that change packages, and fails on any high or critical advisory. It reads the lockfile only, so it installs nothing. A new advisory is fixed with an override (ENG-7), never by weakening the check.
+- Decided: Matt, 18 October 2026 (a CVE check on merge to main, HQ's rule); added here 22 December 2026, when Vantage was found to have none ("Force fixed versions, HQ + Vantage")
+- Code: `.github/workflows/security-audit.yml`
+- Tests: `scripts/test-security-audit-workflow.py`

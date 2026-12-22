@@ -26,6 +26,8 @@ jobs:
         run: |
           python3 scripts/test-check-specs.py
           python3 scripts/check-specs.py
+      - name: The Security audit checks the whole lockfile on main, weekly and on package changes
+        run: python3 scripts/test-security-audit-workflow.py
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
