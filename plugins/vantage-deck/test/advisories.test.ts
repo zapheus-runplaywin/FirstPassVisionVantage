@@ -4,6 +4,8 @@
 // and vitest's vite 8.3.4 has the dev server advisory GHSA-p4f5-76q4-ffq7. pnpm-workspace.yaml overrides the last two.
 // 22 December 2026: plist below 5.0.1 (GHSA-rwwr-mcmf-whxp) came in through xcode's simple-plist, which Expo's iOS
 // config plugins use at build time; pnpm-workspace.yaml overrides it to 5.2.2, an ES module that simple-plist require()s.
+// 23 December 2026: react-native-svg's css-select 5 brought domutils 3 (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr) and
+// css-what 6; pnpm-workspace.yaml overrides css-select to 7, which brings fixed releases of both.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -37,6 +39,25 @@ describe("packages with known advisories", () => {
 	it("locks plist 5.0.1 or later", () => {
 		expect(versions("plist").length).toBeGreaterThan(0);
 		for (const v of versions("plist")) expect(atLeast(v, "5.0.1"), `plist ${v}`).toBe(true);
+	});
+
+	it("locks domutils 4.1.0 or later and css-what 8.1.0 or later", () => {
+		expect(versions("domutils").length).toBeGreaterThan(0);
+		for (const v of versions("domutils")) expect(atLeast(v, "4.1.0"), `domutils ${v}`).toBe(true);
+		expect(versions("css-what").length).toBeGreaterThan(0);
+		for (const v of versions("css-what")) expect(atLeast(v, "8.1.0"), `css-what ${v}`).toBe(true);
+	});
+
+	it("still gives react-native-svg the css-select default export it calls", () => {
+		const script = [
+			'const { createRequire } = require("node:module");',
+			'const svg = createRequire(require.resolve("react-native-svg/package.json", { paths: [process.argv[1]] }));',
+			"process.stdout.write(typeof svg(\"css-select\").default);",
+		].join("\n");
+		const out = execFileSync(process.execPath, ["-e", script, join(import.meta.dirname, "../../../apps/vantage")], {
+			encoding: "utf8",
+		});
+		expect(out).toBe("function");
 	});
 
 	it("still lets Expo's iOS build tools read and write plists with plist 5", () => {
