@@ -1,6 +1,6 @@
 # FirstPass HQ privacy policy
 
-Last updated: 18 December 2026
+Last updated: 23 December 2026
 
 FirstPass HQ is an app that netball clubs use to run the club: messages, attendance, injuries, Working With Children Checks and child safety. This policy explains what the app keeps about you, why, who can see it, how long it is kept, and how to have it deleted.
 
@@ -15,7 +15,7 @@ Each club that uses FirstPass HQ decides who may join it and what it records, an
 Only what the club needs to run. Depending on your role, that is:
 
 - **Your account:** the email of the Google or Apple account you sign in with (if you chose Apple's Hide My Email, the private address Apple gives us), the name Apple shares the first time you sign in with it, your name and preferred name, your role, title, squads and teams, and, if it differs, the email you registered with PlayHQ.
-- **Your date of birth,** to know whether the club's rules for children apply.
+- **Your date of birth,** to know whether the club's rules for children apply and, if your club uses celebration cards, to wish you a happy birthday. Only you see that card, and a child's verified parents or guardians.
 - **Parent and guardian links** between children under 18 and their parents or guardians.
 - **Working With Children Check details** for adults who work with children: card number, name on the card, expiry, application receipts and exemptions.
 - **Health information:** injuries, physio updates, clearance letters and reports; medical and emergency details (emergency contacts and their phone numbers, conditions, allergies, medications, action plans); and daily wellbeing check-ins (sleep, soreness, stress, mood and a note).
