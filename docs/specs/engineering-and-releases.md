@@ -46,7 +46,7 @@ The specifications in `docs/specs/` record what these apps do and why; a change 
 - Tests: `scripts/test-check-specs.py`
 
 ### ENG-7 Packages with known advisories are held at fixed versions
-The Stream Deck plugin ships `@elgato/streamdeck` 3.0.8 or later, so no zod 3 goes out with it, and `pnpm-workspace.yaml` overrides cross-spawn (Expo CLI, Windows command injection), plist (Expo's iOS build tools, through xcode's simple-plist) and vite (vitest's dev server) to fixed releases. Drop an override once the package that brings it moves on.
+The Stream Deck plugin ships `@elgato/streamdeck` 3.0.8 or later, so no zod 3 goes out with it, and `pnpm-workspace.yaml` overrides cross-spawn (Expo CLI, Windows command injection), plist (Expo's iOS build tools, through xcode's simple-plist) vite (vitest's dev server) and css-select (react-native-svg's CSS part, which no app uses; it brings domutils and css-what) to fixed releases. Drop an override once the package that brings it moves on.
 - Decided: Dependabot triage asked by Matt, 17 December 2026; plist, Matt, 22 December 2026 ("Force fixed versions, HQ + Vantage")
 - Code: `pnpm-workspace.yaml`, `plugins/vantage-deck/package.json`
 - Tests: `plugins/vantage-deck/test/advisories.test.ts`
