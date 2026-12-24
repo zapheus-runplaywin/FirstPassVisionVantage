@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
   CONTENT_SECURITY_POLICY,
-  GUIDE_EDITIONS,
   GUIDE_ROLES,
   GUIDES_URL,
   PAGES,
@@ -100,8 +99,7 @@ describe('the guides page', () => {
   const html = buildSite(read).find((f) => f.path === 'guides.html')?.contents ?? '';
   const hrefs = [...html.matchAll(/href="(https:[^"]*)"/g)].map((m) => m[1]);
 
-  it('links every role’s guide for the FirstPass HQ edition and for West Coast Thunder, once each', () => {
-    expect(GUIDE_EDITIONS.map((e) => e.folder)).toEqual(['generic', 'thunder']);
+  it('links every role’s guide once, from the one set every club reads (Matt, 24 December 2026)', () => {
     expect(GUIDE_ROLES.map((r) => r.file)).toEqual([
       'athletes',
       'guardians',
@@ -114,27 +112,27 @@ describe('the guides page', () => {
       'temporary-helpers',
       'admins',
     ]);
-    const expected = GUIDE_EDITIONS.flatMap((e) => GUIDE_ROLES.map((r) => guideUrl(e.folder, r.file)));
+    const expected = GUIDE_ROLES.map((r) => guideUrl(r.file));
     expect(hrefs).toEqual(expected);
-    expect(hrefs).toHaveLength(20);
+    expect(hrefs).toHaveLength(10);
+    expect(html).not.toContain('Thunder');
   });
 
   it('addresses each guide the way FirstPass HQ publishes it', () => {
-    expect(guideUrl('thunder', 'temporary-helpers')).toBe(
-      'https://zapheus-runplaywin.github.io/FirstPassHQ/guides/thunder/user-guide-temporary-helpers.pdf',
+    expect(guideUrl('temporary-helpers')).toBe(
+      'https://zapheus-runplaywin.github.io/FirstPassHQ/guides/generic/user-guide-temporary-helpers.pdf',
     );
-    for (const href of hrefs) expect(href).toMatch(/^https:\/\/zapheus-runplaywin\.github\.io\/FirstPassHQ\/guides\/(generic|thunder)\/user-guide-[a-z-]+\.pdf$/);
+    for (const href of hrefs) expect(href).toMatch(/^https:\/\/zapheus-runplaywin\.github\.io\/FirstPassHQ\/guides\/generic\/user-guide-[a-z-]+\.pdf$/);
   });
 
   it('never offers the Warriors pitch, a manual or a brochure', () => {
     expect(html).not.toMatch(/warriors|manual|brochure/i);
   });
 
-  it('names each edition and says who each guide is for', () => {
+  it('says who each guide is for', () => {
     expect(html).toContain('<title>User guides · FirstPass HQ</title>');
     expect(html).toContain('<h1>User guides</h1>');
-    expect(html).toContain('<h2>FirstPass HQ</h2>');
-    expect(html).toContain('<h2>West Coast Thunder</h2>');
+    expect(html).toContain('Every club reads the same guides.');
     expect(html).toContain('>Parents and guardians</a>');
     expect(html).toContain('>Temporary helpers</a>');
   });
