@@ -26,24 +26,11 @@ export const PAGES: readonly PageSource[] = [
 /**
  * Where the HQ repo's "Publish guides" workflow puts the user guides, under
  * names that stay the same from one build to the next:
- * <GUIDES_URL>/<edition>/user-guide-<role>.pdf (HQ docs/pdfs/README.md,
- * "Published guides"). The only other site these pages link to.
+ * <GUIDES_URL>/user-guide-<role>.pdf (HQ docs/pdfs/README.md, "Published
+ * guides"). One set for every club (Matt, 24 December 2026). The only other
+ * site these pages link to.
  */
-export const GUIDES_URL = 'https://zapheus-runplaywin.github.io/FirstPassHQ/guides';
-
-/** The editions HQ publishes: the one for every club, then each club's own. */
-export const GUIDE_EDITIONS: readonly { folder: string; name: string; about: string }[] = [
-  {
-    folder: 'generic',
-    name: 'FirstPass HQ',
-    about: 'For every club. These show a made-up club, Bayside Netball Club.',
-  },
-  {
-    folder: 'thunder',
-    name: 'West Coast Thunder',
-    about: 'The same guides in West Coast Thunder’s name and colours, for its members.',
-  },
-];
+export const GUIDES_URL = 'https://zapheus-runplaywin.github.io/FirstPassHQ/guides/generic';
 
 /** One guide per role, as HQ's scripts/build-guides-site.py names them. */
 export const GUIDE_ROLES: readonly { file: string; readers: string }[] = [
@@ -62,24 +49,21 @@ export const GUIDE_ROLES: readonly { file: string; readers: string }[] = [
 /** The guides page's place in the navigation and its address, /guides. */
 export const GUIDES_PAGE = { slug: 'guides', nav: 'Guides', title: 'User guides' } as const;
 
-/** The address of one role's guide in one edition. */
-export function guideUrl(edition: string, file: string): string {
-  return `${GUIDES_URL}/${edition}/user-guide-${file}.pdf`;
+/** The address of one role's guide. */
+export function guideUrl(file: string): string {
+  return `${GUIDES_URL}/user-guide-${file}.pdf`;
 }
 
-/** The guides page: every role's guide, for each edition. */
+/** The guides page: every role's guide. */
 export function guidesBody(): string {
-  const editions = GUIDE_EDITIONS.map((edition) => {
-    const links = GUIDE_ROLES.map(
-      (role) =>
-        `<li><a href="${escapeHtml(guideUrl(edition.folder, role.file))}">${escapeHtml(role.readers)}</a></li>`,
-    ).join('');
-    return `<h2>${escapeHtml(edition.name)}</h2>\n<p>${escapeHtml(edition.about)}</p>\n<ul>${links}</ul>`;
-  }).join('\n');
+  const links = GUIDE_ROLES.map(
+    (role) => `<li><a href="${escapeHtml(guideUrl(role.file))}">${escapeHtml(role.readers)}</a></li>`,
+  ).join('');
   return [
     `<h1>${escapeHtml(GUIDES_PAGE.title)}</h1>`,
     '<p>FirstPass HQ has a user guide for each role, as a PDF. Someone with more than one role reads each of their roles’ guides. In the app, yours is under Help in the Me tab.</p>',
-    editions,
+    '<p>Every club reads the same guides. They show a made-up club, Bayside Netball Club; your own app has your club’s name, logo and colours.</p>',
+    `<ul>${links}</ul>`,
     '<p class="updated">The guides are kept on GitHub Pages, so opening one loads it from github.io. They are replaced whenever new ones are made, and the cover says which build of the app each describes. Every person in them is made up.</p>',
   ].join('\n');
 }
