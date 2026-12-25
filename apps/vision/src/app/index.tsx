@@ -8,7 +8,8 @@ import { Btn, ui } from '../components/ui';
 import { VenueSection } from '../components/VenueSection';
 import { signInWithApple } from '../lib/apple';
 import { signInWithGoogle, signOut, useSession } from '../lib/auth';
-import { clubs, type ClubEntry } from '../lib/clubs';
+import { clubs, isDemoClub, type ClubEntry } from '../lib/clubs';
+import { signInToDemoClub } from '../lib/demoSignIn';
 import { followGame, gameWhen, loadEarlierGames, loadGames, type GameListEntry } from '../lib/games';
 import { chooseClub, leaveClub, useClub } from '../lib/supabase';
 import { safeNext } from '../lib/webAuth';
@@ -28,7 +29,7 @@ export default function Home() {
         ) : !club ? (
           <ChooseClub />
         ) : !session ? (
-          <SignIn club={club} next={safeNext(next)} />
+          <SignInTo club={club} next={safeNext(next)} />
         ) : (
           <Games club={club} email={session.user.email ?? null} />
         )}
@@ -73,6 +74,63 @@ function ChooseClub() {
       />
       {error ? <Text style={ui.error}>{error}</Text> : null}
       <Btn label="Connect" onPress={submit} disabled={!code.trim()} />
+    </View>
+  );
+}
+
+function SignInTo({ club, next }: { club: ClubEntry; next: string }) {
+  return isDemoClub(club) ? <DemoSignIn club={club} /> : <SignIn club={club} next={next} />;
+}
+
+/** The demo club only: store reviewers and testers sign in with a demo account's email and password. */
+function DemoSignIn({ club }: { club: ClubEntry }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = async () => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await signInToDemoClub(club, email, password);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <View style={styles.form}>
+      <Text style={ui.h1}>{club.name}</Text>
+      <Text style={ui.muted}>Demo club. Sample people only.</Text>
+      <TextInput
+        value={email}
+        onChangeText={setEmail}
+        autoCapitalize="none"
+        autoCorrect={false}
+        autoComplete="email"
+        keyboardType="email-address"
+        placeholder="Email"
+        placeholderTextColor={colors.textMuted}
+        style={[ui.input, styles.typed]}
+        accessibilityLabel="Email"
+      />
+      <TextInput
+        value={password}
+        onChangeText={setPassword}
+        autoCapitalize="none"
+        autoCorrect={false}
+        secureTextEntry
+        placeholder="Password"
+        placeholderTextColor={colors.textMuted}
+        style={[ui.input, styles.typed]}
+        onSubmitEditing={() => void submit()}
+        accessibilityLabel="Password"
+      />
+      {error ? <Text style={ui.error}>{error}</Text> : null}
+      <Btn label={busy ? 'Signing in…' : 'Sign in'} onPress={() => void submit()} disabled={busy} />
+      <Btn label="Change club" tone="quiet" onPress={() => void leaveClub()} />
     </View>
   );
 }
@@ -242,6 +300,8 @@ const styles = StyleSheet.create({
   wordmark: { fontSize: 32, fontWeight: '800', fontStyle: 'italic' },
   spinner: { marginTop: 40 },
   form: { gap: 14 },
+  // Club codes are spaced out; an email needs the room.
+  typed: { fontSize: 17, letterSpacing: 0 },
   games: { flex: 1, gap: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   grow: { flex: 1 },

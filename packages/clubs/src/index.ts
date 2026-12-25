@@ -19,6 +19,8 @@ export interface ClubEntry {
   /** https://<project>.supabase.co */
   supabaseUrl: string;
   anonKey: string;
+  /** Only the demo club (demo.ts), never a club in clubs.json. */
+  demo?: true;
 }
 
 /** Club codes ignore case and spaces. */
@@ -42,3 +44,5 @@ export function findClub(code: string | null | undefined, list: readonly ClubEnt
   const wanted = normaliseClubCode(code);
   return list.find((c) => c.code === wanted) ?? null;
 }
+
+export { DEMO_CLUB_CODE, demoClubFrom, isDemoClub, withDemoClub } from './demo';
