@@ -100,6 +100,11 @@ club's Supabase project must allow the redirect URLs
 `firstpass-vision://auth-callback` (the phone app) and
 `https://firstpass-vision.expo.app/auth-callback` (the web version).
 
+A store build also lists the demo club (code `DEMO`, made-up people only), which signs
+in with a demo account's email and password, for store reviewers and testers. It needs
+`EXPO_PUBLIC_DEMO_CLUB_URL` and `EXPO_PUBLIC_DEMO_CLUB_ANON_KEY` in the EAS environment;
+the accounts and the reset are in FirstPassHQ, `docs/environments.md`, "The demo club".
+
 ## On the web
 
 Coaches can use Vision in their phone's browser at
